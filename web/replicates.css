@@ -1,0 +1,18 @@
+.readings{background:linear-gradient(123deg,#0c304f,#104163 72%,#0b3551)}
+.cycle-controls{display:flex;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+#playCycles{font:inherit;font-weight:600;font-size:13px;border:1px solid #9ce6ec;color:#cbfaff;background:transparent;border-radius:6px;padding:5px 10px;min-width:111px}
+#playCycles:hover,#playCycles:focus-visible{background:#174e6b;color:white;outline:1px solid white}
+#cycleTime{color:#bde9fa;font-size:13px;font-variant-numeric:tabular-nums}
+.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.strip .row{font-size:13px;color:var(--ink);gap:4px;flex-wrap:wrap}
+.runbars{height:114px;display:flex;position:relative;background:linear-gradient(0deg,#e2f5f0 var(--band),#f5f8fc var(--band));margin:10px 0 4px;border-bottom:1px solid #acc4d2}
+.runbars:before{content:"";position:absolute;bottom:var(--band);left:0;right:0;border-top:1px dashed #509487}
+.runbars i{height:100%;flex:1;display:flex;align-items:end;cursor:pointer;position:relative;justify-content:center}
+.runbars i.current,.runbars i:hover{background:#9ebcd75e;outline:1px solid #5c7794}
+.runbars u{background:var(--ink);width:70%;border-radius:2px 2px 0 0;height:var(--height);min-height:1px}
+.strip .runaxis{color:var(--quiet);font-size:11px}
+.probe,#runNumbers{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;font-size:13px;font-variant-numeric:tabular-nums}
+.probe{margin-top:18px;background:#f0f5fa;border-radius:8px;padding:11px 15px}
+.probe label{min-width:106px;display:inline}
+#runNumber{margin:0;width:min(100%,250px);flex:1;min-width:110px}
+@media(max-width:890px){.strips{grid-template-columns:1fr;gap:12px}.probe{padding:10px}#runNumbers{gap:4px 12px}}

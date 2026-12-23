@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2212%22 fill=%22%23153654%22/%3E%3Cpath d=%22M6 19q7 -7 14 0t14 0M6 26q7 -7 14 0t14 0%22 fill=%22none%22 stroke=%22%2378e5eb%22 stroke-width=%222.7%22/%3E%3Ccircle cx=%2226%22 cy=%2211%22 r=%223.4%22 fill=%22%23ffbe83%22/%3E%3C/svg%3E">
+<meta name="description" content="Explore simulated swim cadence, energy and pacing. Compare a formula with two regression models under controlled noise.">
+<title>SwimSmart · Stroke efficiency lab</title><style>@@CSS@@</style></head><body>
+<header><div class="wrap">
+<h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#153654"/><path d="M6 19q7 -7 14 0t14 0M6 26q7 -7 14 0t14 0" fill="none" stroke="#78e5eb" stroke-width="2.7"/><circle cx="26" cy="11" r="3.4" fill="#ffbe83"/></svg>SwimSmart</h1>
+<nav aria-label="Study sections"><button data-tab="lab">Stroke lab</button><button data-tab="noise">Noise study</button><button data-tab="pace">Pace trade-off</button><button data-tab="report">Research paper</button></nav>
+<button class="outline" id="reset">Reset view</button></div></header>
+<main class="wrap">
+<div id="inputs"><div class="title"><div><h2 id="headline"></h2><p id="subhead"></p></div><span class="badge">Simulation only · No athlete data</span></div>
+<div class="controls">
+<label>Virtual profile <select id="profile"><option value="A">A · Balanced</option><option value="B">B · Rate-sensitive</option><option value="C">C · Length-sensitive</option></select></label>
+<label>Simulated world <select id="world"><option value="paper">Paper assumptions</option><option value="shift" selected>Shifting preference</option></select></label>
+<label class="fit">Cost noise <select id="level"><option value="0">0%</option><option value="3" selected>3%</option><option value="8">8%</option></select></label>
+<label class="fit">Test speed <select id="speed"></select></label>
+<label class="fit">Model to inspect <select id="method"><option value="theory">Paper formula</option><option value="poly" selected>Cubic regression</option><option value="forest">Random forest</option></select></label>
+<label class="race" hidden>Distance (m) <select id="distance"><option>50</option><option selected>100</option><option>200</option><option>400</option></select></label>
+<label class="race" hidden>Decision rule <select id="rule"><option value="target">Minimize energy</option><option value="budget">Minimize time</option></select></label>
+</div></div>
+<section id="lab">
+<div class="cols pool">
+<article><div class="row"><h3>Energy cost at a fixed speed</h3><button data-export="curve" class="linky">Curve CSV ↓</button></div>
+<div id="curve"></div>
+<div class="slider"><label for="rate">Try a rate</label><input id="rate" type="range" step="any"><strong id="rateLabel"></strong></div>
+<div class="row"><button id="useBest" class="outline">Jump to true minimum</button><button id="useModel" class="outline">Use model choice</button></div>
+<p class="hint" id="curvenote"></p></article>
+<article class="readings"><p class="kicker">Your simulated stroke</p><div class="row"><strong id="liveRate"></strong><span id="bandFlag"></span></div>
+<div id="lane"></div><div class="cycle-controls"><button id="playCycles" type="button" aria-pressed="false">▶ Play 5 cycles</button><span id="cycleTime"></span></div><div id="values"></div><div id="action"></div>
+<p class="hint">One full cycle includes both arms. Distance per cycle is 60 × speed ÷ cycles per minute.</p>
+</article></div>
+<article class="lower"><div id="surfaceviz"></div></article>
+<div class="cols lower"><article><h3>Three model choices · first replicate</h3><div id="compare"></div><p class="hint">Excess cost uses the simulator’s true energy at each chosen rate. A lower value means a better decision.</p></article>
+<article><h3>What changed in this world?</h3><p id="explain"></p><div id="params"></div></article></div>
+</section>
+<section id="noise" hidden>
+<div class="cols"><article><div class="row"><h3>Excess cost by speed</h3><button data-export="study" class="linky">Study CSV ↓</button></div><div id="losschart"></div>
+<p class="hint">Each point averages 30 runs with the same training design. Noise changes the cost labels. The simulator supplies the clean test costs.</p></article>
+<article><h3 id="benchlabel"></h3><div id="score"></div><p class="hint">MAE averages the absolute error over 61 test rates and 30 runs, in J/m. Hit rate is the percentage of choices within 1% of minimum cost.</p></article></div>
+<article class="lower" id="runsviz"></article>
+<div class="cols lower"><article><h3>All profiles and test speeds</h3><div id="pooled"></div>
+<p class="hint">Each cell averages 810 decisions per model. These are repeated simulations of three profiles, with no claim to represent a population.</p></article>
+<article><h3>How much does the rate grid matter?</h3><div id="resolution"></div><p class="hint">An oracle knows the true cost at every candidate. These values isolate the error of searching a finite grid. Learned models use 61 rates, while the paper formula uses a continuous optimum.</p></article></div></section>
+<section id="pace" hidden>
+<div class="cols pool"><article><div class="row"><h3>Speed versus energy cost</h3><button data-export="pace" class="linky">Frontier CSV ↓</button></div>
+<div id="frontier"></div><div class="slider"><label id="rulelabel" for="limit"></label><input id="limit" type="range"><strong id="limitlabel"></strong></div>
+<p class="hint">The highlighted frontier contains speeds for which no faster grid point has equal or lower energy cost. The line uses the exact cadence optimum for each speed.</p></article>
+<article class="readings"><p class="kicker" id="picklabel"></p><div id="pick"></div></article></div>
+<div class="cols lower"><article><h3>Why going slower can cost more</h3><div id="baseline"></div></article>
+<article><h3>Where this calculation stops</h3><p>The grid runs from 0.80 to 1.85 m/s in steps of 0.01. It assumes the same speed throughout the selected distance. Starts, turns, fatigue, recovery and duration-dependent power limits are outside this simulation.</p><p>The pace tool uses known synthetic parameters. Changing the training noise has no effect here. These outputs cannot prescribe a real training pace.</p></article></div>
+</section>
+<section hidden id="report"><div class="title noprint"><h2>Research paper</h2><button class="outline" onclick="window.print()">Print / Save PDF</button></div>@@REPORT@@</section></main>
+<footer class="wrap"><div>SwimSmart &nbsp; / &nbsp; Mathematical modelling study</div><span>All parameters are illustrative · No training advice</span></footer>
+<div id="tip" hidden></div><script type="application/json" id="snapshot">@@DATA@@</script><script>@@SCRIPT@@</script></body></html>

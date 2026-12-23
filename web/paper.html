@@ -1,0 +1,36 @@
+<div class="paper">
+<div class="running"><span>SwimSmart</span><span>Simulation study &nbsp; / &nbsp; No athlete measurements</span></div>
+<h2>How precise does a swimmer’s cadence need to be?</h2>
+<p class="lead">At a fixed speed, several stroke patterns can cost almost the same energy. A simulation lets us measure how far a model can miss the best rate and still make a good decision.</p>
+<h3>A worked example</h3>
+<p>At 1.50 m/s, a swimmer covers 90 metres per minute. At 45 complete cycles per minute each cycle covers 2 metres. At 50 cycles it covers 1.8 metres. Both choices produce the same speed. To tell them apart we need an assumption about efficiency.</p>
+<p>Start with the supplied mathematical model [1]. Let R count complete cycles per minute and L measure metres per cycle. With v = RL/60, the energy cost per metre is C = P₀/v + Kv²/η. The first term pays for time in the water. The second accounts for drag and effective efficiency. When η is constant, every feasible rate at that speed has the same cost.</p>
+<figure><div id="fig1"></div><figcaption>Figure 1. Profile B at 1.50 m/s. The dark point marks the true simulated cost of the original formula’s choice. The shaded band includes rates within 1% of the true minimum.</figcaption></figure>
+<h3>Make one assumption fail</h3>
+<p>Write x = ln(R/R₀) and s = ln(60v/(R₀L₀)). Set η = η<sub>max</sub> exp[−a(x − δ)² − b(s − x)²]. The paper assumes δ = 0. The second world uses δ = 0.13 tanh((v − 1.24)/0.21) with speeds in m/s. This invented offset moves the preferred cadence as speed changes.</p>
+<p>Completing the square gives x* = (aδ + bs)/(a + b). Convert back to R₀ exp(x*) and clip to the interval allowed by rate and length bounds. This gives a known minimum against which every recommendation can be checked.</p>
+<div class="folio"><span>Assumptions and analytic reference</span><span>01 / 03</span></div></div>
+<div class="paper">
+<div class="running"><span>SwimSmart</span><span>Experiment design &amp; findings</span></div>
+<h2>Does learning improve the choice?</h2>
+<p>Profile A balances both penalties. B is more sensitive to cadence and C to length. The formula uses the known baseline parameters and δ = 0. In the matched world it is exact by construction.</p>
+<h3>Test between the training speeds</h3>
+<p>For each profile, sample 11 feasible rates at each of ten speeds from 0.95 to 1.85 m/s in steps of 0.10. Multiply these 110 costs by positive lognormal errors with mean one and relative standard deviations of 0%, 3% or 8%. Use the same random draws across worlds and noise settings for each profile.</p>
+<p>Fit cubic regression and a 100-tree random forest to speed and rate. At nine unseen speeds (1.00 to 1.80 m/s), choose the rate with the lowest predicted cost among 61 feasible options. Score it on the clean curve. Repeat 30 times with a fixed forest seed. Zero-noise runs are identical.</p>
+<figure><div id="fig2"></div><figcaption>Table 1. Mean excess cost, 100 × (true cost at the chosen rate / true constrained minimum − 1). Each cell covers three profiles, nine test speeds and 30 repeats, weighted equally.</figcaption></figure>
+<h3>When the formula misses a shift</h3>
+<p>In the shifted world with 3% noise, cubic regression loses 0.200% on average against the optimum. The original formula loses 0.745%. At 8% noise the cubic loss rises to 0.602%. The smooth simulated surface favors a smooth approximation. The forest can produce flat minima.</p>
+<figure><div id="fig3"></div><figcaption>Table 2. Shifted world at 3% noise. Mean absolute error (MAE) scores the full curve. Rate error is the mean absolute distance to the optimum in cycles/min. The last column scores decisions.</figcaption></figure>
+<div class="folio"><span>Interpolation within virtual profiles</span><span>02 / 03</span></div></div>
+<div class="paper">
+<div class="running"><span>SwimSmart</span><span>Decisions &amp; limitations</span></div>
+<h2>A range can be more useful than a point</h2>
+<p>In Figure 1 the lowest cost is 415.94 J/m at 49.35 cycles/min. Rates from about 46.91 to 51.91 keep the extra cost within 1%. The original formula picks 45.56, which costs 2.51% extra. In the first run with 3% noise the cubic model picks 49.50 and the forest picks 46.55. The latter misses the lower edge by about 0.36 cycles/min.</p>
+<p>The 1% threshold is a modelling choice, not a confidence interval. The continuous formula can choose any feasible rate. To check the advantage of that freedom, a perfect selector searched grids of 11, 31, 61, 121 and 241 rates. On the 61-rate grid its largest loss across all test speeds, profiles and worlds was below 0.0084%.</p>
+<figure><div id="fig4"></div><figcaption>Figure 2. The shifted profile B. The dark point shows the minimum cost when speed must be at least 1.50 m/s. Blue marks solutions that no faster grid speed can match at equal or lower cost.</figcaption></figure>
+<h3>Change the question to change the answer</h3>
+<p>For a steady 100 m segment the minimum-energy grid speed is 0.95 m/s, costing 31.81 kJ. Requiring at least 1.50 m/s raises the minimum to 41.59 kJ and cuts the time from 105.3 to 66.7 seconds. The 0.01 m/s grid limits precision. These times exclude starts and turns.</p>
+<p>This experiment tests interpolation within a known simulator. It cannot establish physiological improvement. It omits fatigue and duration-dependent power limits. A next test could vary the noise distribution, then compare predictions on independent sessions with measured metabolic costs.</p>
+<h3>Reference and scope</h3>
+<small>[1] <i>Mathematical Modeling of Stroke Rate and Stroke Length for Swimming Speed and Energy Efficiency</i>, supplied revised manuscript, equations 1–10. The offset, profiles, noise and experiments are synthetic extensions. See MODEL.md for derivations and results/trials.csv for all 14,580 model decisions. AI-assisted educational prototype.</small>
+<div class="folio"><span>All results are simulated</span><span>03 / 03</span></div></div>

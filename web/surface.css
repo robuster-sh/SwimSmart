@@ -1,0 +1,136 @@
+/* SwimSmart's independent heat map. Each speed shares a 20–70 cadence axis. */
+#surfaceviz {
+  --side1: 52px;
+  --side2: 78px;
+  --gutter: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#surfaceviz .ssv-title,
+#surfaceviz .ssv-legend,
+#surfaceviz .ssv-legend > div,
+#surfaceviz .ssv-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  justify-content: space-between;
+}
+#surfaceviz .ssv-title p {margin: 5px 0 0}
+#surfaceviz .ssv-reading {
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  background: #e8f6f7;
+}
+#surfaceviz .ssv-reading b {color: #00685f}
+#surfaceviz .ssv-legend {
+  margin: 18px 0 13px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+#surfaceviz .ssv-legend > div {
+  justify-content: flex-start;
+  gap: 6px 16px;
+}
+#surfaceviz .ssv-legend span {display: inline-flex; align-items: center; gap: 6px}
+#surfaceviz .ssv-legend i:not(.ssv-gem,.ssv-ring) {
+  width: 19px;
+  height: 12px;
+  border-radius: 3px;
+}
+#surfaceviz .ssv-empty {border: 1px solid #b5c7d5; background: white}
+#surfaceviz .ssv-gem,
+#surfaceviz .ssv-best {
+  width: 11px;
+  height: 11px;
+  background: #103451;
+  border: 1.5px solid #fff;
+  transform: rotate(45deg);
+}
+#surfaceviz .ssv-ring {
+  width: 13px;
+  height: 13px;
+  border: 3px solid #ba491d;
+  border-radius: 50%;
+  background: transparent;
+}
+#surfaceviz .ssv-row {
+  display: grid;
+  grid-template-columns: var(--side1) minmax(0,1fr) var(--side2);
+  align-items: center;
+  column-gap: var(--gutter);
+  text-align: center;
+  font-size: 14px;
+  color: var(--quiet);
+}
+#surfaceviz .ssv-header {font-size: 12px; font-weight: 600; margin-bottom: 5px}
+#surfaceviz .ssv-speed,
+#surfaceviz .ssv-choose {
+  padding: 4px 0;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+#surfaceviz .ssv-choose {
+  font-size: inherit;
+  color: var(--accent);
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: #a2c7e5;
+  text-underline-offset: 3px;
+}
+#surfaceviz .ssv-active .ssv-speed {
+  background: #143850;
+  color: white;
+  font-weight: 600;
+}
+#surfaceviz .ssv-active .ssv-choose {background: var(--tint)}
+#surfaceviz .ssv-space {
+  height: 100%;
+  position: relative;
+  background: repeating-linear-gradient(to right, #e1ebf3 0 1px, transparent 1px 10%);
+  box-shadow: inset -1px 0 0 #e1ebf3;
+}
+#surfaceviz .ssv-band {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 4px;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y;
+}
+#surfaceviz .ssv-band:hover {box-shadow: 0 0 0 1.5px #123d59}
+#surfaceviz .ssv-best,
+#surfaceviz .ssv-cursor {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%,-50%) rotate(45deg);
+  cursor: pointer;
+}
+#surfaceviz .ssv-cursor {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 0 0 2px #fff, inset 0 0 0 1.5px #fff;
+  pointer-events: none;
+}
+#surfaceviz .ssv-axis {grid-column: 2; position: relative; height: 25px; font-size: 12px}
+#surfaceviz .ssv-axis span {position: absolute; top: 3px; transform: translateX(-50%)}
+#surfaceviz .hint:last-child {margin: 6px 0 0}
+@media (max-width: 680px) {
+  #surfaceviz {--side1: 30px; --side2: 55px; --gutter: 8px}
+  #surfaceviz .ssv-reading {width: 100%; padding: 7px 9px; gap: 3px 8px; font-size: 12px}
+  #surfaceviz .ssv-legend {font-size: 12px; gap: 10px; margin-top: 13px}
+  #surfaceviz .ssv-legend > div {gap: 6px 12px}
+  #surfaceviz .ssv-legend > div:first-child {display: grid; grid-template-columns: repeat(3,1fr); width: 100%}
+  #surfaceviz .ssv-legend span {gap: 4px}
+  #surfaceviz .ssv-legend i:not(.ssv-gem,.ssv-ring) {width: 14px}
+  #surfaceviz .ssv-row {font-size: 13px}
+  #surfaceviz .ssv-header {font-size: 11px}
+  #surfaceviz .ssv-axis span:nth-child(even) {display: none}
+  #surfaceviz .ssv-choose {padding: 7px 0}
+  #surfaceviz .ssv-space {background-size: 200% 100%}
+  #surfaceviz .ssv-band {top: 4px; bottom: 4px}
+  #surfaceviz .ssv-best {width: 9px; height: 9px}
+  #surfaceviz .ssv-cursor {width: 16px; height: 16px}
+}
